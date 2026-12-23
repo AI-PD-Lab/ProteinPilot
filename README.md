@@ -1,11 +1,8 @@
 <p align="center">
-  <a href="https://ai-pd-lab.github.io/ProteinPilot/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-      <img src="assets/hero-light.png" width="100%" alt="A fold drawn in ProteinPilot, its adjacency map, and proteins generated from it with Harmonia-RFD4 and Harmonia-RFD3">
-    </picture>
-  </a>
-  <br><sub>Real output of the two downloaded run scripts for this drawing. Each protein was picked from 32 designs. It has all ten drawn contacts, plus two that were not drawn.</sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo.png" width="220" alt="Protein Pilot logo">
+  </picture>
 </p>
 
 <h1 align="center">ProteinPilot &amp; Harmonia</h1>
@@ -28,7 +25,13 @@
   <a href="#citation">Citation</a>
 </p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+    <img src="assets/hero-light.png" width="100%" alt="A fold drawn in ProteinPilot, its adjacency map, and proteins generated from it with Harmonia-RFD4 and Harmonia-RFD3">
+  </picture>
+  <br><sub>Real output of the two downloaded run scripts for this drawing. Each protein was picked from 32 designs. It has all ten drawn contacts, plus two that were not drawn.</sub>
+</p>
 
 **ProteinPilot** is a drawing board for protein folds. Place helices and strands, connect them, mark which ones touch, and download a folder that is
 ready to run. It works in the browser, needs no installation, and uploads nothing.
@@ -203,4 +206,4 @@ ProteinPilot, the Harmonia code and the Harmonia weights: [PolyForm Noncommercia
 [BSD 3-Clause](LICENSE-BSD-3-Clause). Libraries bundled in the app (Mol\*, three.js, JSZip): [their own licenses](THIRD_PARTY_LICENSES).
 [`NOTICE.md`](NOTICE.md) says which file falls under which license.
 
-<p align="center"><br><img src="assets/logo.png" width="120" alt="Protein Pilot logo"><br><sub>AIPD Lab</sub></p>
+<p align="center"><sub>AIPD Lab</sub></p>
