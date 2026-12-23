@@ -1,0 +1,10 @@
+
+
+
+run:
+  dir: ${paths.log_dir}/${task_name}/${name}/${now:%Y-%m-%d}_${now:%H-%M}_JOB_${oc.env:SLURM_JOB_ID,default}
+
+job_logging:
+  handlers:
+    file:
+      filename: ${hydra.runtime.output_dir}/experiment.log

@@ -9305,7 +9305,7 @@ immutable/dist/immutable.es.js:
   <div class="top-sep"></div>
   <!-- Which RFdiffusion the exports target. It changes what Flags offers and
        what Download writes, so it sits directly in front of both. -->
-  <div class="eng-toggle" id="engine-toggle" title="Which RFdiffusion the exports target. RFD4 (default) = HARMONIA-RFD4 (RFD4-Proteina fine-tune, r4_s8000; writes the annotated .cif + .adj.npy + .ss.npy + .sh); RFD3 = HARMONIA SS/ADJ checkpoint (needs an input .json); RFD1 = the original scaffoldguided script.">
+  <div class="eng-toggle" id="engine-toggle" title="Which RFdiffusion the exports target. RFD4 (default) = Harmonia-RFD4 (RFD4-Proteina fine-tune; writes the annotated .cif + .adj.npy + .ss.npy + .sh); RFD3 = Harmonia-RFD3 (needs an input .json); RFD1 = the original scaffoldguided script.">
     <button data-eng="rfd4" class="active" onclick="setEngine('rfd4')">RFD4</button>
     <button data-eng="rfd3" onclick="setEngine('rfd3')">RFD3</button>
     <button data-eng="rfd1" onclick="setEngine('rfd1')">RFD1</button>
@@ -10000,17 +10000,17 @@ immutable/dist/immutable.es.js:
     <div id="fl-sec-rfd3">
       <div class="pl" style="margin-top:2px;">Environment</div>
 
-      <div class="pg"><div class="pl">HARMONIA checkout: $HARMONIA in the .sh</div>
-        <input class="pi" id="fl-h-root" placeholder="/directory/HARMONIA" oninput="syncFlags()">
-        <div class="small-hint">The clone that holds <code>foundry/</code> and <code>checkpoints/</code>.</div></div>
+      <div class="pg"><div class="pl">ProteinPilot checkout: $HARMONIA in the .sh</div>
+        <input class="pi" id="fl-h-root" placeholder="/directory/ProteinPilot" oninput="syncFlags()">
+        <div class="small-hint">The clone that holds <code>rfd3/foundry/</code> and <code>checkpoints/</code>.</div></div>
 
       <div class="pg"><div class="pl">Python interpreter: the env RFD3 / AtomWorks is installed in</div>
         <input class="pi" id="fl-h-python" placeholder="/directory/envs/atomworks/bin/python3" oninput="syncFlags()"></div>
 
       <div class="pg"><div class="pl">Checkpoint (ckpt_path)</div>
-        <input class="pi" id="fl-h-ckpt" placeholder="$HARMONIA/checkpoints/epoch-0698_phase10.ckpt" oninput="syncFlags()">
-        <div class="small-hint">Leave empty for the HARMONIA epoch-698 checkpoint (phase 10). Its
-          <code>ss_adapter</code> / <code>adj_adapter</code> weights are trained, so it reads ss.pt / adj.pt. A checkpoint without
+        <input class="pi" id="fl-h-ckpt" placeholder="$HARMONIA/checkpoints/Harmonia-RFD3.ckpt" oninput="syncFlags()">
+        <div class="small-hint">Leave empty for the released Harmonia-RFD3 weights. Their
+          <code>ss_adapter</code> / <code>adj_adapter</code> weights are trained, so the model reads ss.pt / adj.pt. A checkpoint without
           those trained weights ignores the conditioning entirely.</div></div>
 
       <div class="pl" style="margin-top:10px;">Sampling</div>
@@ -10032,7 +10032,7 @@ immutable/dist/immutable.es.js:
       <div class="pg"><div class="pl">Classifier-free guidance</div>
         <label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:12px;cursor:pointer;"><input type="checkbox" id="fl-h-cfg" onchange="syncFlags()"> inference_sampler.use_classifier_free_guidance: 2&times; compute per step</label>
         <input class="pi" id="fl-h-cfgscale" type="number" step="0.1" min="0" oninput="syncFlags()">
-        <div class="small-hint"><code>cfg_scale</code>: 1.5-3.0 is typical. With the SS/ADJ checkpoint the unconditional pass masks SS and zeroes ADJ (HARMONIA's <code>cfg_features</code>), so this is the knob that tightens fold adherence. Stock RFD3 guides on H-bond and burial features instead. On a stock checkpoint this does not touch the fold.</div></div>
+        <div class="small-hint"><code>cfg_scale</code>: 1.5-3.0 is typical. With the SS/ADJ checkpoint the unconditional pass masks SS and ADJ (HARMONIA's <code>cfg_features</code>), so this is the knob that tightens fold adherence. Stock RFD3 guides on H-bond and burial features instead. On a stock checkpoint this does not touch the fold.</div></div>
 
       <div class="pg"><div class="pl">Run toggles</div>
         <label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:12px;cursor:pointer;"><input type="checkbox" id="fl-h-prevalidate" onchange="syncFlags()"> prevalidate_inputs: check the .json before loading the model</label>
@@ -10093,21 +10093,21 @@ immutable/dist/immutable.es.js:
       <div class="pl" style="margin-top:2px;">Environment</div>
 
       <div class="pg" id="fl-r4-image-row"><div class="pl">Apptainer image: stock RFD4-Proteina</div>
-        <input class="pi" id="fl-r4-image" placeholder="/zfs/s01/z02/home/project/AIPD/containers/rfd4-proteina-cu128.sif" oninput="syncFlags()">
-        <div class="small-hint">The AIPD folder next to the RFD3 images; cu128 runs on the RTX 5090 / RTX PRO 6000 nodes. The .sh runs <code>rfd4-generate</code> inside it on the downloaded .cif + .adj.npy (nothing is built at run time), with harmonia_ext from the checkout below on <code>PYTHONPATH</code>.</div></div>
+        <input class="pi" id="fl-r4-image" placeholder="/directory/containers/rfd4-proteina.sif" oninput="syncFlags()">
+        <div class="small-hint">A container with a stock RFD4-Proteina install. The .sh runs <code>rfd4-generate</code> inside it on the downloaded .cif + .adj.npy (nothing is built at run time), with harmonia_ext from the checkout below on <code>PYTHONPATH</code>.</div></div>
 
       <div class="pg" id="fl-r4-local-row"><div class="pl">Local install: RFD4-Proteina checkout and its Python</div>
         <input class="pi" id="fl-r4-dir" placeholder="/directory/RFD4-Proteina" oninput="syncFlags()">
         <input class="pi" id="fl-r4-python" placeholder="$RFD4_DIR/.venv/bin/python" oninput="syncFlags()" style="margin-top:4px;"></div>
 
-      <div class="pg"><div class="pl">HARMONIA-RFD4 code: checkout of branch <code>rfd4-harmonia</code> (holds <code>harmonia_ext/</code>)</div>
-        <input class="pi" id="fl-r4-ext" placeholder="/zfs/s01/z04/home/tueting/HARMONIA/rfd4-harmonia" oninput="syncFlags()">
-        <div class="small-hint">Put on <code>PYTHONPATH</code>. It registers the <code>adj_embed</code> trunk the checkpoint needs and supplies the SS+ADJ guidance. Leave empty for the Firefly copy shown (commit ccc89cc).</div></div>
+      <div class="pg"><div class="pl">Harmonia-RFD4 code: the <code>rfd4/</code> folder of the ProteinPilot checkout (holds <code>harmonia_ext/</code>)</div>
+        <input class="pi" id="fl-r4-ext" placeholder="/directory/ProteinPilot/rfd4" oninput="syncFlags()">
+        <div class="small-hint">Put on <code>PYTHONPATH</code>. It registers the <code>adj_embed</code> trunk the checkpoint needs and supplies the SS+ADJ guidance.</div></div>
 
       <div class="pg"><div class="pl">Checkpoint bundle (hf_ckpt_path)</div>
-        <input class="pi" id="fl-r4-ckpt" placeholder="/zfs/s01/z04/home/tueting/.foundry/checkpoints/harmonia_rfd4_r4_s8000" oninput="syncFlags()">
+        <input class="pi" id="fl-r4-ckpt" placeholder="/directory/ProteinPilot/checkpoints/Harmonia-RFD4" oninput="syncFlags()">
         <div class="small-hint">The folder holding <code>config.json</code> + <code>model.safetensors</code> (denoiser and autoencoder in one bundle).
-          Leave empty for HARMONIA-RFD4 <b>r4_s8000</b>, the current release. It carries the <code>adj_embed</code> weights, so it loads only
+          Point it at the released Harmonia-RFD4 weights. The bundle carries the <code>adj_embed</code> weights, so it loads only
           after <code>harmonia_ext.adj_model.register()</code>, which the .sh calls before <code>rfd4-generate</code>.</div></div>
 
       <div class="pl" style="margin-top:10px;">Sampling</div>
@@ -10176,7 +10176,7 @@ immutable/dist/immutable.es.js:
       <div class="pg"><div class="pl">Sampling toggles</div>
         <label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:12px;cursor:pointer;"><input type="checkbox" id="fl-r4-ode" onchange="syncFlags()"> deterministic ODE sampling: <code>gt.mode=ode</code> on both modalities (no noise injected mid-trajectory)</label>
         <label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:12px;cursor:pointer;"><input type="checkbox" id="fl-r4-seqread" onchange="syncFlags()"> condition_decoder_on_sequence_prediction: decoder reads the flow model's sequence readout (default on)</label>
-        <label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:12px;cursor:pointer;"><input type="checkbox" id="fl-r4-eager" onchange="syncFlags()"> compile_lengths=null: run the trunk eagerly (default; torch.compile segfaulted in cuEquivariance's Blackwell kernels on Firefly's RTX 5090. Untick only on a GPU where compiling is known to work)</label>
+        <label style="display:flex;gap:8px;align-items:center;margin:5px 0;font-size:12px;cursor:pointer;"><input type="checkbox" id="fl-r4-eager" onchange="syncFlags()"> compile_lengths=null: run the trunk eagerly (default; torch.compile segfaulted in cuEquivariance's Blackwell kernels on an RTX 5090. Untick only on a GPU where compiling is known to work)</label>
       </div>
 
       <div class="pg"><div class="pl">Run toggles</div>
@@ -10385,12 +10385,12 @@ immutable/dist/immutable.es.js:
 
       <h4>Exporting</h4>
       <ul>
-        <li><b>RFD4 / RFD3 / RFD1</b> (topbar switch): which RFdiffusion the exports target. <b>RFD4</b> is the default and writes for HARMONIA-RFD4 (the RFD4-Proteina fine-tune, r4_s8000); <b>RFD3</b> writes for the HARMONIA SS/ADJ checkpoint (epoch-698); <b>RFD1</b> writes the original <code>scaffoldguided</code> script.</li>
+        <li><b>RFD4 / RFD3 / RFD1</b> (topbar switch): which RFdiffusion the exports target. <b>RFD4</b> is the default and writes for Harmonia-RFD4 (the RFD4-Proteina fine-tune); <b>RFD3</b> writes for Harmonia-RFD3; <b>RFD1</b> writes the original <code>scaffoldguided</code> script.</li>
         <li><b>Flags</b>: run options for whichever engine is selected. The panel swaps with the switch.</li>
-        <li><b>Download all (.zip)</b>: the first entry, for every engine: the files of the entries below in one zip. Under <b>RFD4</b> it is the complete run, <code>&lt;name&gt;_rfd4/</code>: the annotated <code>.cif</code> the run uses (kept structure, designed residues, every condition, SS as <code>C_SEC</code>), the HARMONIA adjacency <code>.adj.npy</code>, the <code>.ss.npy</code> and the run script; unzip, cd into the folder, run the script. The atoms the .cif needs are stored in the design, so a reopened project needs no structure file, and the script's checkpoint and harmonia_ext paths default to their Firefly locations (Flags &rarr; Environment to change them).</li>
+        <li><b>Download all (.zip)</b>: the first entry, for every engine: the files of the entries below in one zip. Under <b>RFD4</b> it is the complete run, <code>&lt;name&gt;_rfd4/</code>: the annotated <code>.cif</code> the run uses (kept structure, designed residues, every condition, SS as <code>C_SEC</code>), the HARMONIA adjacency <code>.adj.npy</code>, the <code>.ss.npy</code> and the run script; unzip, cd into the folder, run the script. The atoms the .cif needs are stored in the design, so a reopened project needs no structure file, and the script's checkpoint and harmonia_ext paths are set under Flags &rarr; Environment.</li>
         <li><b>Download .pt</b>: the ss.pt / adj.pt scaffold tensors that RFD1 and RFD3 read. Under <b>RFD4</b> the button is <b>Download .npy</b>: the same two arrays as <code>&lt;name&gt;.ss.npy</code> / <code>&lt;name&gt;.adj.npy</code>.</li>
         <li><b>Download .json</b> (RFD3): the input specification that names those tensors, plus the contig, length and hotspots. RFD4 has no .json: its input is <b>Download .cif</b>, the annotated CIF (structure plus every condition), which runs together with its <code>.adj.npy</code>.</li>
-        <li><b>Download .sh</b>: the run script, plain bash with no scheduler directives. Under RFD3 it runs HARMONIA and resolves the .json against its own <code>SCAFFOLD_DIR</code>; under RFD4 it runs <code>rfd4-generate</code> on the .cif + .adj.npy next to it with a local RFD4-Proteina install and harmonia_ext from the <code>rfd4-harmonia</code> checkout (.adj.npy as <code>adj_state</code>, HARMONIA guidance); under RFD1 it runs a local RFdiffusion checkout. Paste your scheduler's header on top to submit it.</li>
+        <li><b>Download .sh</b>: the run script, plain bash with no scheduler directives. Under RFD3 it runs HARMONIA and resolves the .json against its own <code>SCAFFOLD_DIR</code>; under RFD4 it runs <code>rfd4-generate</code> on the .cif + .adj.npy next to it with a local RFD4-Proteina install and harmonia_ext from the <code>rfd4/</code> folder of the ProteinPilot checkout (.adj.npy as <code>adj_state</code>, HARMONIA guidance); under RFD1 it runs a local RFdiffusion checkout. Paste your scheduler's header on top to submit it.</li>
         <li>If any block uses a length <b>range</b>, all of these switch to a sweep: RFD1 loops in the shell, RFD3 and RFD4 write one .json key per length variant.</li>
         <li><b>Figure</b>: save the 2D or 3D view as a transparent-background PNG.</li>
         <li><b>Import PDB/CIF</b>: auto-detect helices/strands/loops and adjacencies from a structure.</li>
@@ -24797,7 +24797,7 @@ document.addEventListener('keydown', e => {
 // fields (hotspots, the two structure paths) mean the same thing in both and
 // survive a switch, while everything else is namespaced so neither engine can
 // write a flag the other would reject.
-const RFD3_CKPT_DEFAULT = '$HARMONIA/checkpoints/epoch-0698_phase10.ckpt';
+const RFD3_CKPT_DEFAULT = '$HARMONIA/checkpoints/Harmonia-RFD3.ckpt';
 
 // ── Run-script flavour ────────────────────────────────────────────────────────
 // 'slurm': every .sh carries an #SBATCH header, and the RFD1 scripts run inside
@@ -24846,7 +24846,7 @@ const RFD3_DEFAULTS = {
   // Sampling. Designs per input key = n_batches x diffusion_batch_size.
   n_batches: 20, diffusion_batch_size: 5,
   num_timesteps: 200, step_scale: 1.5,
-  // CFG's unconditional pass masks SS and zeroes ADJ (cfg_features in
+  // CFG's unconditional pass masks SS and ADJ (cfg_features in
   // inference_engine/rfdiffusion3.yaml lists ss_labels and adj_matrix), so it is
   // exactly the knob that tightens fold adherence. On by default at 2.0, as in
   // HARMONIA's own run_normal_ss_adj_inference.sh.
@@ -24860,10 +24860,10 @@ const RFD3_DEFAULTS = {
   extra: '',
 };
 // ── RFD4 / HARMONIA-RFD4 ──────────────────────────────────────────────────────
-// HARMONIA ported to RFD4-Proteina as a full fine-tune (R4, 8k steps, EMA), shipped
+// HARMONIA ported to RFD4-Proteina as a full fine-tune, shipped
 // in the RFD4 bundle format: one folder with config.json + model.safetensors that
-// holds the denoiser AND the autoencoder. Code: harmonia_ext on the rfd4-harmonia
-// branch (harmonia_ext/README.md). What the model takes:
+// holds the denoiser AND the autoencoder. Code: rfd4/harmonia_ext in the
+// ProteinPilot repository (rfd4/README.md). What the model takes:
 //   SS  : RFD4's own C_SEC channel (RFD3 codes 0 H / 1 E / 2 L / 3 masked ->
 //         C_SEC 1 / 2 / 3 / 0), so it rides in the annotated CIF.
 //   ADJ : batch['adj_state'], [L, L] token states 0 non-contact / 1 contact /
@@ -24875,18 +24875,16 @@ const RFD3_DEFAULTS = {
 //         masked pass sees no SS and no ADJ. Release operating point w = 1.5.
 //         Stock generation.args.guidance_w stays at 1.0 (off).
 // The bundle only loads after harmonia_ext.adj_model.register().
-// v4_05: the real Firefly locations (both world-readable), so a downloaded RFD4 run
-// needs no path edits there. Flags -> Environment overrides them for copies elsewhere.
-const RFD4_CKPT_DEFAULT  = '/zfs/s01/z04/home/tueting/.foundry/checkpoints/harmonia_rfd4_r4_s8000';
-const RFD4_EXT_DEFAULT   = '/zfs/s01/z04/home/tueting/HARMONIA/rfd4-harmonia';    // harmonia_ext, branch rfd4-harmonia, commit ccc89cc
-// The stock RFD4-Proteina image (PyTorch 2.11 / CUDA 12.8, sm_86 + sm_120) in the
-// AIPD container folder, next to the RFD3 images. HARMONIA-RFD4 needs no image of
+// Placeholders for a ProteinPilot checkout with the weights downloaded into checkpoints/.
+// Flags -> Environment sets the real paths.
+const RFD4_CKPT_DEFAULT  = '/directory/ProteinPilot/checkpoints/Harmonia-RFD4';
+const RFD4_EXT_DEFAULT   = '/directory/ProteinPilot/rfd4';    // holds harmonia_ext/
+// A stock RFD4-Proteina image. HARMONIA-RFD4 needs no image of
 // its own: harmonia_ext only adds a module and is put on PYTHONPATH from a
 // checkout (HARMONIA_EXT_DIR), and its rfproteina matches the image's.
-const RFD4_IMAGE_DEFAULT = '/zfs/s01/z02/home/project/AIPD/containers/rfd4-proteina-cu128.sif';
-// Spack build on Firefly; used when `apptainer` is not on PATH (it is not on the
-// compute nodes).
-const APPTAINER_FALLBACK = '/apps/firefly/spack/opt/spack/linux-broadwell/apptainer-1.5.2-747bebqovgvi4xkbnu22yhfnfl42ngd5/bin/apptainer';
+const RFD4_IMAGE_DEFAULT = '/directory/containers/rfd4-proteina.sif';
+// Used when `apptainer` is not on PATH.
+const APPTAINER_FALLBACK = '/usr/bin/apptainer';
 // Stock inference_base.yaml values. A sampling flag is written to the .sh only
 // when it departs from these, so the command line shows exactly what differs
 // from a plain rfd4-generate run.
@@ -24906,9 +24904,9 @@ const RFD4_DEFAULTS = {
   // HARMONIA-RFD4 release numbers were measured at.
   tsr_k_bb: 16, tsr_sigma_bb: 3, tsr_k_lat: 1.5, tsr_sigma_lat: 12,
   noise_bb: 1.0, noise_lat: 1.0,
-  // eager (compile_lengths=null) by default: on Firefly's Blackwell nodes (RTX 5090,
+  // eager (compile_lengths=null) by default: on Blackwell GPUs (RTX 5090,
   // sm_120) the compiled trunk segfaulted inside cuEquivariance's Blackwell
-  // triangle-multiplication route while compiling (job 641227). The AIPD RFD4 image
+  // triangle-multiplication route while compiling. The RFD4 image
   // was itself only validated eager, where the trunk uses the plain torch kernels.
   ode: false, seq_readout: true, seed: '', precision: 'bf16-mixed', eager: true,
   prevalidate: true, skip_existing: false, compress: false, save_coi: false, verbose: false,
@@ -25261,7 +25259,7 @@ function applyFlagsToDom() {
     : three
     ? 'HARMONIA SS/ADJ conditioning. These feed <b>Download .sh</b> (the ' + (isSlurm() ? 'SLURM launcher' : 'run script') + ') and <b>Download .json</b> (the input specification that names your ss.pt / adj.pt). The preview at the bottom shows both. ' +
       'The run options are stock RFD3 (foundry <code>rfdiffusion3.yaml</code>); the .json fields marked <b>HARMONIA</b>: <code>ss_file</code>, <code>adj_file</code> and the ones below: exist only in the SS/ADJ fork. ' +
-      'Stock RFD3 rejects unknown .json keys, so this .json runs only with the HARMONIA checkout and its epoch-698 checkpoint.'
+      'Stock RFD3 rejects unknown .json keys, so this .json runs only with the ProteinPilot checkout and the Harmonia-RFD3 weights.'
     : 'These feed the generated run script (<b>Download .sh</b>). Both the single-design script and the length sweep. The preview at the bottom updates live.';
   v('fl-hotspots-label').textContent = four
     ? 'Hotspot residues: C_HOT (e.g. A30,A33,A34)'
@@ -25513,14 +25511,11 @@ function rfd3DerivedHtml(D) {
     } catch (e) {}
   }
   rows.push(`<div>Contig: <b>${g.contig ? '<code>' + g.contig + '</code>' : 'none: plain <code>length</code>'}</b></div>`);
-  // A de novo multi-chain binder (a dimer drawn as two chains, say) is written
-  // as "…,/0,…" with no input — which stock RFD3 refuses. Say so here, since
-  // the only other place this was recorded was a source comment.
+  // A de novo multi-chain binder is written as "…,/0,…" with no input.
   if (g.multiChain && !g.needsInput) {
     let nCh = 2; try { nCh = binderContigSegments().length; } catch (e) {}
-    rows.push(`<div><b style="color:#7B454D;">&#9888; ${nCh} binder chains, no input structure.</b> ` +
-      `The chain break is written as <code>/0</code> in the contig. Stock RFD3 refuses a contig with no input to resolve it against, ` +
-      `so this run needs HARMONIA's <code>inference/input_parsing.py</code> patched to accept a chainless contig: the .sh header says how.</div>`);
+    rows.push(`<div><b>${nCh} binder chains, no input structure.</b> ` +
+      `The chain break is written as <code>/0</code> in the contig. This works with the RFD3 code in the ProteinPilot repository, not with stock RFD3.</div>`);
   }
   const nHs = FLAGS.hotspots.split(',').map(s=>s.trim()).filter(Boolean).length;
   rows.push(`<div>Hotspots in use: <b>${nHs || 'none'}</b>` +
@@ -25691,7 +25686,7 @@ function designName() {
 // Safe as both a filename and a hydra/JSON key.
 function safeName(s) { return (s || '').replace(/[^A-Za-z0-9._-]+/g, '_') || 'design'; }
 
-function rfd3Root()        { return FLAGS.rfd3.harmonia.trim() || '/directory/HARMONIA'; }
+function rfd3Root()        { return FLAGS.rfd3.harmonia.trim() || '/directory/ProteinPilot'; }
 function rfd3Python()      { return FLAGS.rfd3.python.trim()   || '/directory/envs/atomworks/bin/python3'; }
 function rfd3Ckpt()        { return FLAGS.rfd3.ckpt.trim()     || RFD3_CKPT_DEFAULT; }
 // safeName() in the derived paths, not the raw design name: the SBATCH
@@ -26056,12 +26051,8 @@ function rfd3Geometry() {
   const useContig = hasTargets || hasMotifs || multiChain;
   // A fully de novo multi-chain design emits a contig and NO input: "124,/0,44"
   // is a 124mer, a chain break, a 44mer, all diffused, with nothing to resolve
-  // against. Stock RFD3 rejects that — load_input() refuses any selection field
-  // before it looks at what the contig references — so it REQUIRES the patch in
-  // foundry/models/rfd3/src/rfd3/inference/input_parsing.py that lets a
-  // chainless contig through. Re-apply that patch after an upstream sync, or
-  // these scripts fail at parse time with
-  //     "Atom array input must be provided before parsing selections: ['contig']"
+  // against. Stock RFD3 rejects that; the RFD3 code in this repository
+  // (inference/input_parsing.py) accepts a contig that names no chain.
 
   const variants = rfd3Variants();
   const v0 = variants[0] || { contig: '', lenMin: 0, lenMax: 0, N: null };
@@ -26226,6 +26217,9 @@ mkdir -p "$OUT_DIR"
 import json, os, re, sys
 
 src, dst, scaffold_dir, input_pdb = sys.argv[1:5]
+# Absolute paths: the run changes into the foundry folder later.
+scaffold_dir = os.path.abspath(scaffold_dir)
+input_pdb = os.path.abspath(input_pdb) if input_pdb else ""
 
 if not os.path.isfile(src):
     sys.exit("ERROR: input .json not found: %s\\n"
@@ -26364,16 +26358,13 @@ function buildRfd3ShScript() {
           `#     Regenerate the .pt from this same design before running.`;
 
   // De novo multi-chain: the contig carries "/0" with nothing to resolve it
-  // against, which stock RFD3 rejects. State the patch it needs where the run
-  // is actually launched from.
+  // against. The repository's RFD3 code accepts it; stock RFD3 does not.
   let nCh = 0; try { nCh = binderContigSegments().length; } catch (e) {}
   const chainNote = (g.multiChain && !g.needsInput) ? `
 #   Chains       : ${nCh} binder chains, joined by "/0" in the contig, no input structure
-#     !! Stock RFD3 refuses a contig that has no input structure to resolve it
-#        against: "Atom array input must be provided before parsing selections: ['contig']".
-#        Patch foundry/models/rfd3/src/rfd3/inference/input_parsing.py so a
-#        chainless contig is let through, and re-apply that patch after any
-#        upstream sync. Each chain gets its own length from the contig.` : '';
+#     Runs with the Harmonia-RFD3 code of the ProteinPilot repository; stock RFD3
+#     refuses a contig without an input structure.
+#     Each chain gets its own length from the contig.` : '';
   const motifBlock = motifBlockOf(g.C, g.hasMotifs, (g.C && g.C.sources[0]) || 'motif.pdb',
                                   !!(g.C && g.C.sources.length > 1),
                                   g.C ? g.C.motifChains.filter(c => g.C.targetChains.includes(c)) : []);
@@ -26408,15 +26399,15 @@ INPUT_JSON="$SCAFFOLD_DIR/${rfd3JsonName()}"
 OUT_DIR="${outDir}"
 ${rfd3PdbLines(g)}
 
-FOUNDRY="$HARMONIA/foundry"
+FOUNDRY="$HARMONIA/rfd3/foundry"
 
 # ── Design config ────────────────────────────────────────────────────────────
-#   Engine       : RFdiffusion3 + HARMONIA SS/ADJ conditioning${rfd3Ckpt() === RFD3_CKPT_DEFAULT ? ' (epoch-698)' : '. Checkpoint ' + rfd3Ckpt()}
+#   Engine       : RFdiffusion3 + HARMONIA SS/ADJ conditioning${rfd3Ckpt() === RFD3_CKPT_DEFAULT ? ' (Harmonia-RFD3)' : '. Checkpoint ' + rfd3Ckpt()}
 #   Specs        : ${nVar}${nVar > 1 ? ' length variant(s), one .json key each' : ''}
 #   Designs      : ${perSpec} per spec (${R.n_batches} x ${R.diffusion_batch_size})${nVar > 1 ? `. ${perSpec * nVar} total` : ''}
 ${g.contig ? `#   Contig       : '${g.contig}'${nVar > 1 ? '  (first variant; each key carries its own)' : ''}\n` : ''}${lenNote}${chainNote}
 ${(FLAGS.fixed && ((FLAGS.fixed.residues || []).length || (FLAGS.fixed.ligands || []).length)) ? `#   Fixed extra  : ${FLAGS.fixed.residues.length} residue(s), ${FLAGS.fixed.ligands.length} ligand(s). Via unindex / select_fixed_atoms / ligand
-#                  select_fixed_atoms inside their contig tokens; a guidepost (unindex) appends one MASKED row to ss.pt / adj.pt\n` : ''}#   Guidance     : ${R.use_cfg ? `classifier-free, cfg_scale=${R.cfg_scale}: the unconditional pass masks SS and zeroes ADJ` : 'off: the SS/ADJ adapters run conditionally only'}
+#                  select_fixed_atoms inside their contig tokens; a guidepost (unindex) appends one MASKED row to ss.pt / adj.pt\n` : ''}#   Guidance     : ${R.use_cfg ? `classifier-free, cfg_scale=${R.cfg_scale}: the unconditional pass masks both SS and ADJ` : 'off: the SS/ADJ adapters run conditionally only'}
 #
 #
 #   VRAM: the ADJ adapter injects a [batch, L, L, c_z] pairwise tensor, so cost
@@ -26441,9 +26432,12 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 # executed directly on an interactive GPU node.
 SRUN=""
 if [ -n "\${SLURM_JOB_ID:-}" ] && command -v srun >/dev/null 2>&1; then
-    SRUN="srun --cpu-bind=none"
+    SRUN="srun --ntasks=1 --cpu-bind=none"
 fi
 
+# Absolute paths: relative ones would break after the cd.
+CKPT="$(realpath "$CKPT")"; RUN_JSON="$(realpath "$RUN_JSON")"; OUT_DIR="$(realpath "$OUT_DIR")"
+case "$PYTHON" in */*) PYTHON="$(cd "$(dirname "$PYTHON")" && pwd)/$(basename "$PYTHON")";; esac
 cd "$FOUNDRY"
 $SRUN "$PYTHON" models/rfd3/src/rfd3/run_inference.py \\
         ${pyFlags}
@@ -26515,7 +26509,7 @@ function downloadRfd3Json() {
 //     batch['adj_state'], token space. The build step writes it as
 //     <stem>.adj.npy beside each CIF (ProteinPilot's dense-zero dialect as is:
 //     2 unspecified, 0 between drawn residues, 1 drawn contacts, which
-//     HARMONIA-RFD4 R3/R4 trained on), and RFD4_RUN_PY loads it into the
+//     HARMONIA-RFD4 was trained on), and RFD4_RUN_PY loads it into the
 //     features of the matching example after RFD4's own pipeline, checked
 //     against the token count.
 
@@ -27170,7 +27164,7 @@ function rfd4Preview() {
 // no template-substitution sequence.
 const RFD4_RUN_PY = `"""rfd4-generate for HARMONIA-RFD4. Written by ProteinPilot.
 
-Needs harmonia_ext (branch rfd4-harmonia) on PYTHONPATH. On top of the stock pipeline:
+Needs harmonia_ext (rfd4/ of the ProteinPilot repository) on PYTHONPATH. On top of the stock pipeline:
   1. harmonia_ext.adj_model.register(): the trunk with adj_embed, without which the
      checkpoint does not load;
   2. every input <stem>.cif gets feats['adj_state'] from <stem>.adj.npy beside it,
@@ -27229,6 +27223,8 @@ def getitem_with_adj(self, idx):
     feats = data["feats"]
     n = int(feats["residue_type"].shape[0])
     adj = np.load(path)
+    if not np.isin(adj, (0, 1, 2, 3, 4)).all():
+        raise ValueError("HARMONIA: %s holds values other than 0, 1, 2, 3, 4" % path)
     if adj.shape != (n, n):
         raise ValueError("HARMONIA: %s is %s but %s has %d tokens after RFD4's pipeline"
                          % (path, adj.shape, cif, n))
@@ -27272,14 +27268,11 @@ from script_utils.entrypoints import generate  # noqa: E402
 generate()
 `;
 
-// Firefly: partition barracuda with the AIPD reservation and a whole GPU. Its two
-// nodes are an RTX 5090 box and an RTX PRO 6000 MIG box, both sm_120, which the
-// cu128 image is built for. The old '-p standard' / 1g.24gb pair named the
-// cluster the RFD3 scripts were first written on and is rejected here.
+// Header for the optional SLURM flavour; add your own partition and account.
 // The log is written relative to the folder sbatch is run from (the run folder),
 // so no directory has to exist before submitting.
 function rfd4SbatchHeader(name) {
-  return sbatchHeader([`--job-name=${name}_rfd4`, '--partition=barracuda', '--reservation=AIPD',
+  return sbatchHeader([`--job-name=${name}_rfd4`,
                        '--gres=gpu:1', '--cpus-per-task=8', '--mem=64G', '--time=12:00:00',
                        `--output=rfd4_${name}_%j.log`]);
 }
@@ -27311,7 +27304,7 @@ function buildRfd4ShScript() {
 APPTAINER="$(command -v apptainer || echo ${APPTAINER_FALLBACK})"    # not on PATH on the compute nodes`
     : `RFD4_DIR="${rfd4Dir()}"    # git clone of RFD4-Proteina, installed (setup.sh)
 PYTHON="${rfd4Python()}"    # the interpreter RFD4-Proteina is installed in`) + `
-HARMONIA_EXT_DIR="${rfd4ExtDir()}"    # checkout of branch rfd4-harmonia: holds harmonia_ext/`;
+HARMONIA_EXT_DIR="${rfd4ExtDir()}"    # rfd4/ of the ProteinPilot checkout: holds harmonia_ext/`;
 
   // A command array, not a shell function, so srun can launch it.
   const runner = slurm ? `
@@ -27333,7 +27326,7 @@ ENVS="$ENVS,PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
 PY=("$APPTAINER" exec --nv --cleanenv "\${BINDS[@]}" --env "$ENVS" "$APPTAINER_IMAGE" python)
 ` : `
 # ── How Python runs: the local RFD4-Proteina install + harmonia_ext ─────────
-export DATA_PATH="$CKPT_DIR" HF_HUB_OFFLINE=1 HYDRA_FULL_ERROR=1
+export CLUSTER=local DATA_PATH="$CKPT_DIR" HF_HUB_OFFLINE=1 HYDRA_FULL_ERROR=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export PYTHONPATH="$HARMONIA_EXT_DIR\${PYTHONPATH:+:$PYTHONPATH}"
 PY=("$PYTHON")
@@ -27354,9 +27347,12 @@ set -euo pipefail
 ${env}
 CKPT_DIR="${rfd4Ckpt()}"    # bundle: config.json + model.safetensors
 
-# The run folder: where this script is. Under SLURM that is the folder you ran
-# sbatch from (SLURM runs a copy of the script elsewhere).
-RUN_DIR="\${SLURM_SUBMIT_DIR:-$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)}"
+# The run folder: where this script is. sbatch runs a copy from its own spool
+# folder, without the inputs; then it is the folder you ran sbatch from.
+RUN_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+if [ "$(basename "\${BASH_SOURCE[0]}")" = slurm_script ] && [ -n "\${SLURM_SUBMIT_DIR:-}" ]; then
+    RUN_DIR="$SLURM_SUBMIT_DIR"
+fi
 INPUT_DIR=${inDir ? `"${inDir}"    # the .cif / .adj.npy / .ss.npy of this design (set in the Flags panel)`
                   : `"$RUN_DIR"    # the .cif / .adj.npy / .ss.npy shipped next to this script`}
 OUT_DIR="$RUN_DIR/outputs"
@@ -27368,7 +27364,7 @@ OUT_DIR="$RUN_DIR/outputs"
 STEMS=(${stems.join(' ')})
 
 # ── Design config ────────────────────────────────────────────────────────────
-#   Engine       : RFD4-Proteina + HARMONIA-RFD4 SS/ADJ conditioning${rfd4Ckpt() === RFD4_CKPT_DEFAULT ? ' (r4_s8000)' : '. Checkpoint ' + rfd4Ckpt()}
+#   Engine       : RFD4-Proteina + HARMONIA-RFD4 SS/ADJ conditioning${rfd4Ckpt() === RFD4_CKPT_DEFAULT ? ' (Harmonia-RFD4)' : '. Checkpoint ' + rfd4Ckpt()}
 #   Specs        : ${nVar}${nVar > 1 ? ' length variant(s), one .cif each' : ''}
 #   Designs      : ${R4.num_replicates} per spec (num_replicates), batch_size ${R4.batch_size}${nVar > 1 ? `. ${R4.num_replicates * nVar} total` : ''}
 ${g.needsInput ? `#   Contig       : '${g.contig}'${nVar > 1 ? '  (first variant)' : ''}\n` : `#   Chains       : de novo, ${(g.chains || []).join(' + ')} residues\n`}${lenNote}
@@ -27402,7 +27398,7 @@ ${RFD4_RUN_PY}PYRUN
 # executed directly on an interactive GPU node.
 SRUN=""
 if [ -n "\${SLURM_JOB_ID:-}" ] && command -v srun >/dev/null 2>&1; then
-    SRUN="srun --cpu-bind=none"
+    SRUN="srun --ntasks=1 --cpu-bind=none"
 fi
 
 cd "$OUT_DIR"
