@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+checkpoints/Harmonia-RFD3.ckpt
+checkpoints/Harmonia-RFD4/
