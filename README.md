@@ -24,7 +24,6 @@
   <a href="#run-harmonia-rfd4">Run RFD4</a> ·
   <a href="#run-harmonia-rfd3">Run RFD3</a> ·
   <a href="#input-format">Input format</a> ·
-  <a href="#results">Results</a> ·
   <a href="#citation">Citation</a>
 </p>
 
@@ -137,23 +136,6 @@ Harmonia-RFD4 also accepts `3` (contact with a large interface) and `4` (clearly
 
 > [!IMPORTANT]
 > If you write `adj` yourself, fill unspecified pairs with `2`, not `0`. A `0` says the two elements must **not** touch.
-
-## Results
-
-Fold conditioning on five natural folds, 240 designs per model:
-
-| | RFD4-Proteina, secondary structure only | **Harmonia-RFD4** |
-|---|---:|---:|
-| Fold recovery (secondary structure and contacts) | 0.81 | **0.93** |
-| Designs matching the native fold (TM-score ≥ 0.5) | 13 % | **49 %** |
-| Designs that split into separate pieces | 10.8 % | **0.4 %** |
-| Designable (120 designs, 8 ProteinMPNN sequences each, ESMFold2) | **95 %** | 93 % |
-
-On a benchmark of 49 conditions exported from ProteinPilot, Harmonia-RFD4 formed drawn loop contacts far more often than Harmonia-RFD3 (about 79 %
-against 28 % mean recovery), and both needed less sampling time per design than RFdiffusion.
-
-**Known limitation.** Harmonia-RFD4 is meant to be used with a drawing. Without any conditioning, 54 % of its designs split into separate pieces
-(RFD4-Proteina: 69 %).
 
 ## Repository layout
 
