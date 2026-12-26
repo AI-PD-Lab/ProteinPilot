@@ -202,4 +202,10 @@ ProteinPilot, the Harmonia code and the Harmonia weights: [PolyForm Noncommercia
 [BSD 3-Clause](LICENSE-BSD-3-Clause). Libraries bundled in the app (Mol\*, three.js, JSZip): [their own licenses](THIRD_PARTY_LICENSES).
 [`NOTICE.md`](NOTICE.md) says which file falls under which license.
 
-<p align="center"><sub>AIPD Lab</sub></p>
+<p align="center">
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/aipd-lab-dark.png">
+    <img src="assets/aipd-lab.png" width="260" alt="AIPD Lab: AI-guided protein design">
+  </picture>
+</p>
