@@ -10,7 +10,7 @@
 <p align="center"><b>Draw a protein fold. Get a protein that folds that way.</b></p>
 
 <p align="center">
-  <a href="https://ai-pd-lab.github.io/ProteinPilot/"><img src="https://img.shields.io/badge/Open_the_app-ProteinPilot-0A84E0?style=for-the-badge" alt="Open ProteinPilot"></a>
+  <a href="https://ai-pd-lab.github.io/ProteinPilot/"><img src="https://img.shields.io/badge/Open_the_app-GitHub_Page-0A84E0?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Open ProteinPilot on its GitHub page"></a>
   <a href="https://huggingface.co/AI-PD/Harmonia"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Weights-Harmonia-FFB000?style=for-the-badge" alt="Harmonia weights on Hugging Face"></a>
   <a href="https://huggingface.co/spaces/AI-PD/ProteinPilot"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Space-ProteinPilot-FFB000?style=for-the-badge" alt="ProteinPilot on Hugging Face Spaces"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Noncommercial-0B2F66?style=for-the-badge" alt="License: PolyForm Noncommercial 1.0.0"></a>
