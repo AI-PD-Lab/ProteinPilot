@@ -32,8 +32,7 @@
   <br><sub>Real output of the two downloaded run scripts for this drawing. Each protein was picked from 32 designs. It has all ten drawn contacts, plus two that were not drawn.</sub>
 </p>
 
-**ProteinPilot** is a 2D canvas for protein folds. Place helices and strands, connect them, mark which ones touch, and download a folder that is
-ready to run. It works in the browser, needs no installation, and uploads nothing.
+**ProteinPilot** is a 2D canvas (drawing board) for protein folds. Place helices and strands, connect them, mark which ones touch, and download a folder that is ready to run with RFdiffusion, RFdiffusion3 or RFD4-Proteina. It works in the browser, needs no installation, and uploads nothing.
 
 **Harmonia** is the pair of models that build what you drew: RFdiffusion3 and RFdiffusion4, fine-tuned to follow a secondary-structure string and a
 map of which elements are in contact.
