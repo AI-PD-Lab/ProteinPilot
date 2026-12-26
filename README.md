@@ -152,7 +152,21 @@ assets/          images on this page
 
 ## Citation
 
-If you use ProteinPilot or Harmonia, please cite this repository and the model you ran:
+If you use ProteinPilot or Harmonia, please cite our paper (manuscript in preparation; the reference will be updated on publication):
+
+> Tueting F.\*, Gerstung L.\*, Kükenshöner T., Schlichthaerle T. **Graphical specification of protein topologies with ProteinPilot.** Manuscript in preparation (2026).
+> <sub>\* These authors contributed equally.</sub>
+
+```bibtex
+@unpublished{tueting2026_proteinpilot,
+  title  = {Graphical specification of protein topologies with {ProteinPilot}},
+  author = {Tueting, Ferdinand and Gerstung, Lukas and K{\"u}kensh{\"o}ner, Tim and Schlichthaerle, Thomas},
+  year   = {2026},
+  note   = {Manuscript in preparation. https://github.com/AI-PD-Lab/ProteinPilot}
+}
+```
+
+Please also cite the model you ran:
 
 ```bibtex
 @article{butcher2026_rfdiffusion3,
