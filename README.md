@@ -35,7 +35,7 @@
 **ProteinPilot** is a 2D canvas (drawing board) for protein folds. Place helices and strands, connect them, mark which ones touch, and download a folder that is ready to be run with RFdiffusion, RFdiffusion3 or RFD4-Proteina. It works in the browser, needs no installation, and uploads nothing.
 
 **Harmonia** is the pair of models that build what you drew: RFdiffusion3 and RFdiffusion4, fine-tuned to follow a secondary-structure string and a
-map of which elements are in contact.
+map of which secondary structure elements are in contact (defined as 1 pair of Cb's across the secondary structure elements are closer then 6 Å).
 
 | | What it is | Where |
 |---|---|---|
