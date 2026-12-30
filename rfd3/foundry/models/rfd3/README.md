@@ -191,6 +191,17 @@ additionally complete the following steps:
 If you use this code or data in your work, please consider citing:
 
 ```bibtex
+@article{butcher2026_rfdiffusion3,
+	title = {Atomic functional site scaffolding in biopolymers with RFdiffusion3},
+	author = {Butcher, Jasper and others},
+	journal = {Science},
+	volume = {394},
+	number = {6827},
+	pages = {eaeh2982},
+	year = {2026},
+	doi = {10.1126/science.aeh2982}
+}
+
 @article {butcher2025_rfdiffusion3,
 	author = {Butcher, Jasper and Krishna, Rohith and Mitra, Raktim and Brent, Rafael Isaac and Li, Yanjing and Corley, Nathaniel and Kim, Paul T and Funk, Jonathan and Mathis, Simon Valentin and Salike, Saman and Muraishi, Aiko and Eisenach, Helen and Thompson, Tuscan Rock and Chen, Jie and Politanska, Yuliya and Sehgal, Enisha and Coventry, Brian and Zhang, Odin and Qiang, Bo and Didi, Kieran and Kazman, Maxwell and DiMaio, Frank and Baker, David},
 	title = {De novo Design of All-atom Biomolecular Interactions with RFdiffusion3},

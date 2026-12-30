@@ -18,6 +18,13 @@ source RFD4-Proteina/.venv/bin/activate
 python ProteinPilot/checkpoints/download.py --model rfd4
 ```
 
+This downloads checkpoint R3, used for the benchmarks in the paper. The design examples (Fig. 1g) use R4. To run R4, download it and set `CKPT_DIR` to
+`<ProteinPilot clone>/checkpoints/Harmonia-RFD4-R4`:
+
+```bash
+hf download AI-PD/Harmonia --include "Harmonia-RFD4-R4/*" --local-dir ProteinPilot/checkpoints
+```
+
 ## Run a ProteinPilot drawing
 
 1. Choose **RFD4** in the top bar and click **Download → Download all (.zip)**.
@@ -76,17 +83,20 @@ model = Proteina.from_pretrained("checkpoints/Harmonia-RFD4")
 
 ## Results
 
-Five natural folds with full, sparse and dense adjacency maps, 240 designs, `harmonia_w=1.5`:
+Means from the paper (Fig. 2, checkpoint R3), 1,000 designs per model and task:
 
-| | RFD4-Proteina, secondary structure only | **Harmonia-RFD4** |
-|---|---:|---:|
-| Fold recovery (secondary structure and contacts) | 0.81 | **0.93** |
-| Designs matching the native fold (TM-score ≥ 0.5) | 13 % | **49 %** |
-| Designs that split into separate pieces | 10.8 % | **0.4 %** |
-| Designable (120 designs, 8 ProteinMPNN sequences each, ESMFold2) | **95 %** | 93 % |
-| Requested contacts between chains formed (7 held-out dimers) | 0.21 | **0.61** |
+| | RFdiffusion | Harmonia-RFD3 | **Harmonia-RFD4** |
+|---|---:|---:|---:|
+| Fold recovery, 10 fold-conditioning tasks | 60.8 % | 61.5 % | **67.3 %** |
+| Fold recovery, 10 motif-scaffolding and binding tasks | 53.5 % | 47.4 % | **70.7 %** |
+| Loop recovery, 8 native complexes | – | 7.2 % | **52.9 %** |
+| Ligand contact recovery, 10 tasks | – | 53.9 % | **85.4 %** |
+| Nucleic-acid contact recovery, 10 tasks | – | 46.7 % | **79.0 %** |
 
-**Limitations.** Without conditioning, 54 % of designs split into separate pieces (RFD4-Proteina: 69 %). On a hard Rossmann-fold test with every
+Fold recovery is the share of generated residues, in blocks with at least one specified contact, that have the specified secondary structure and whose
+block recovers all of its specified contacts. On the fold-conditioning tasks, the differences between the three models are not significant.
+
+**Limitations** (separate test of R3, not in the paper). Without conditioning, 54 % of designs split into separate pieces (RFD4-Proteina: 69 %). On a hard Rossmann-fold test with every
 undrawn pair set to non-contact, 12.5 % split with the full input, 25 % with secondary structure only and 7 % with adjacency only.
 
 ## Files

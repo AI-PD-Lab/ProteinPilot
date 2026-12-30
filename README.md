@@ -34,13 +34,13 @@
 
 **ProteinPilot** is a 2D canvas (drawing board) for protein folds. Place helices and strands, connect them, mark which ones touch, and download a folder that is ready to be run with RFdiffusion, RFdiffusion3 or RFD4-Proteina. It works in the browser, needs no installation, and uploads nothing.
 
-**Harmonia** is the pair of models that build what you drew: RFdiffusion3 and RFdiffusion4, fine-tuned to follow a secondary-structure string and a
-map of which secondary structure elements are in contact (defined as 1 pair of Cb's across the secondary structure elements are closer then 6 Å).
+**Harmonia** is the pair of models that build what you drew: RFdiffusion3 and RFD4-Proteina, fine-tuned to follow a secondary-structure string and a
+map of which secondary structure elements are in contact (defined as 1 pair of Cb's across the secondary structure elements are closer than 6 Å).
 
 | | What it is | Where |
 |---|---|---|
 | **ProteinPilot** | The web app | [Website](https://ai-pd-lab.github.io/ProteinPilot/) · [Hugging Face Space](https://huggingface.co/spaces/AI-PD/ProteinPilot) · [`index.html`](index.html) |
-| **Harmonia-RFD4** | [RFD4-Proteina](https://github.com/RosettaCommons/RFD4-Proteina) with fold conditioning. **Start here.** | [Code and guide](rfd4/README.md) · [Weights](https://huggingface.co/AI-PD/Harmonia/tree/main/Harmonia-RFD4) |
+| **Harmonia-RFD4** | [RFD4-Proteina](https://github.com/RosettaCommons/RFD4-Proteina) with fold conditioning. **Start here.** | [Code and guide](rfd4/README.md) · Weights: [R3](https://huggingface.co/AI-PD/Harmonia/tree/main/Harmonia-RFD4) (benchmarks), [R4](https://huggingface.co/AI-PD/Harmonia/tree/main/Harmonia-RFD4-R4) (design examples) |
 | **Harmonia-RFD3** | [RFdiffusion3](https://doi.org/10.1126/science.aeh2982) with fold conditioning | [Code and guide](rfd3/README.md) · [Weights](https://huggingface.co/AI-PD/Harmonia/blob/main/Harmonia-RFD3.ckpt) |
 
 ## Quick start
@@ -153,12 +153,12 @@ assets/          images on this page
 
 If you use ProteinPilot or Harmonia, please cite our paper (manuscript in preparation; the reference will be updated on publication):
 
-> Tueting F.\*, Gerstung L.\*, Kükenshöner T., Schlichthaerle T. **Graphical specification of protein topologies with ProteinPilot.** Manuscript in preparation (2026).
+> Tueting F.\*, Gerstung L.\*, Kükenshöner T., Schlichthaerle T. **Graphical specification of fold topologies for generative protein design with ProteinPilot.** Manuscript in preparation (2026).
 > <sub>\* These authors contributed equally.</sub>
 
 ```bibtex
 @unpublished{tueting2026_proteinpilot,
-  title  = {Graphical specification of protein topologies with {ProteinPilot}},
+  title  = {Graphical specification of fold topologies for generative protein design with {ProteinPilot}},
   author = {Tueting, Ferdinand and Gerstung, Lukas and K{\"u}kensh{\"o}ner, Tim and Schlichthaerle, Thomas},
   year   = {2026},
   note   = {Manuscript in preparation. https://github.com/AI-PD-Lab/ProteinPilot}
@@ -172,6 +172,9 @@ Please also cite the model you ran:
   title   = {Atomic functional site scaffolding in biopolymers with RFdiffusion3},
   author  = {Butcher, Jasper and others},
   journal = {Science},
+  volume  = {394},
+  number  = {6827},
+  pages   = {eaeh2982},
   year    = {2026},
   doi     = {10.1126/science.aeh2982}
 }
