@@ -172,6 +172,9 @@ Please also cite the model you ran:
   title   = {Atomic functional site scaffolding in biopolymers with RFdiffusion3},
   author  = {Butcher, Jasper and others},
   journal = {Science},
+  volume  = {394},
+  number  = {6827},
+  pages   = {eaeh2982},
   year    = {2026},
   doi     = {10.1126/science.aeh2982}
 }
