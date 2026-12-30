@@ -126,7 +126,7 @@ Example inputs, your own tensors and all settings: [`rfd3/README.md`](rfd3/READM
 
 ## Input format
 
-Both models read the same two arrays, so one drawing can be compared across models. ProteinPilot writes them for you.
+ProteinPilot writes the same two arrays for both models, so one drawing can be compared across models. RFD4 reads the secondary structure from the `.cif` file.
 
 | Array | Shape | Values |
 |---|---|---|
@@ -201,7 +201,7 @@ The structure viewers in ProteinPilot use [Mol\*](https://doi.org/10.1093/nar/gk
 ## License
 
 ProteinPilot, the Harmonia code and the Harmonia weights: [PolyForm Noncommercial 1.0.0](LICENSE). Code derived from RFdiffusion3 / foundry:
-[BSD 3-Clause](LICENSE-BSD-3-Clause). Libraries bundled in the app (Mol\*, three.js, JSZip): [their own licenses](THIRD_PARTY_LICENSES).
+[BSD 3-Clause](LICENSE-BSD-3-Clause). Libraries bundled in the app (Mol\*, three.js, JSZip, React, pako): [their own licenses](THIRD_PARTY_LICENSES).
 [`NOTICE.md`](NOTICE.md) says which file falls under which license.
 
 <p align="center">
